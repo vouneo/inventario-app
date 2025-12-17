@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Cristales</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    
+    <!-- Header con controles -->
+    <header class="header">
+      <div class="header-left">
+        <h1><i class="fa-solid fa-clipboard-list"></i> Registro de Cristales</h1>
+      </div>
+      
+      <div class="header-controls">
+        <!-- Selector de fecha -->
+        <div class="control-group">
+          <label>Fecha:</label>
+          <input type="date" id="fechaActual" class="date-input">
+          <button class="btn btn-icon" id="btnHoy" title="Hoy"><i class="fa-solid fa-calendar"></i></button>
+        </div>
+
+        <!-- Botones de configuración -->
+        <button class="btn btn-secondary" id="btnGestionarOpticas"><i class="fa-solid fa-building"></i> Gestionar Ópticas</button>
+        <button class="btn btn-secondary" id="btnGestionarTipos"><i class="fa-solid fa-glasses"></i> Tipos de Cristal</button>
+        <button class="btn btn-primary" id="btnGenerarReporte"><i class="fa-solid fa-chart-bar"></i> Generar Reporte</button>
+      </div>
+    </header>
+
+    <!-- Tabla de registros del día -->
+    <div class="main-content">
+      <div class="section-header">
+        <h2>Cristales del Día</h2>
+        <button class="btn btn-success" id="btnAgregarRegistro"><i class="fa-solid fa-plus"></i> Agregar Cristal</button>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="table-registro">
+          <thead>
+            <tr>
+              <th style="width: 120px;">Fecha</th>
+              <th style="width: 200px;">Óptica</th>
+              <th style="width: 180px;">Tipo de Cristal</th>
+              <th style="width: 120px;">Esfera</th>
+              <th style="width: 120px;">Cilindro</th>
+              <th style="width: 250px;">Valor/Observación</th>
+              <th style="width: 80px;">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tablaRegistros">
+            <tr>
+              <td colspan="7" class="text-center">No hay registros para esta fecha</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Formulario de nuevo registro (oculto por defecto) -->
+      <div id="formNuevoRegistro" class="form-registro" style="display: none;">
+        <div class="form-header">
+          <h3>Nuevo Registro</h3>
+          <button class="btn-close" id="btnCerrarForm">×</button>
+        </div>
+        <form id="formularioRegistro">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Fecha</label>
+              <input type="date" id="registroFecha" required readonly>
+            </div>
+
+            <div class="form-group">
+              <label>Óptica</label>
+              <select id="registroOptica" required>
+                <option value="">Seleccionar...</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Tipo de Cristal</label>
+              <select id="registroTipoCristal" required>
+                <option value="">Seleccionar...</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Esfera</label>
+              <input type="text" id="registroEsfera" placeholder="ej: +2.00, -1.50, o dejar vacío">
+            </div>
+
+            <div class="form-group">
+              <label>Cilindro</label>
+              <input type="text" id="registroCilindro" placeholder="ej: -0.50, 0.00, o dejar vacío">
+            </div>
+
+            <div class="form-group full-width">
+              <label>Valor / Observación (opcional)</label>
+              <input type="text" id="registroValor" placeholder="Precio, notas, etc.">
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" id="btnCancelar">Cancelar</button>
+            <button type="submit" class="btn btn-success"><i class="fa-solid fa-save"></i> Guardar Registro</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal: Gestionar Ópticas -->
+    <div id="modalOpticas" class="modal">
+      <div class="modal-content modal-small">
+        <div class="modal-header">
+          <h3><i class="fa-solid fa-building"></i> Gestionar Ópticas</h3>
+          <button class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="add-item-form">
+            <input type="text" id="nuevaOptica" placeholder="Nombre de la óptica" class="input-add">
+            <button class="btn btn-success" id="btnAddOptica"><i class="fa-solid fa-plus"></i> Agregar</button>
+          </div>
+          
+          <div class="lista-items">
+            <h4>Ópticas Registradas</h4>
+            <ul id="listaOpticas" class="item-list">
+              <li>Cargando...</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Gestionar Tipos de Cristal -->
+    <div id="modalTiposCristal" class="modal">
+      <div class="modal-content modal-small">
+        <div class="modal-header">
+          <h3><i class="fa-solid fa-glasses"></i> Gestionar Tipos de Cristal</h3>
+          <button class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="add-item-form">
+            <input type="text" id="nuevoTipoCristal" placeholder="Nombre del tipo" class="input-add">
+            <button class="btn btn-success" id="btnAddTipoCristal"><i class="fa-solid fa-plus"></i> Agregar</button>
+          </div>
+          
+          <div class="lista-items">
+            <h4>Tipos Registrados</h4>
+            <ul id="listaTiposCristal" class="item-list">
+              <li>Cargando...</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Reporte -->
+    <div id="modalReporte" class="modal">
+      <div class="modal-content modal-large">
+        <div class="modal-header">
+          <h3><i class="fa-solid fa-chart-bar"></i> Generar Reporte</h3>
+          <button class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="reporte-filters">
+            <div class="form-group">
+              <label>Fecha Inicio</label>
+              <input type="date" id="reporteFechaInicio">
+            </div>
+            <div class="form-group">
+              <label>Fecha Fin</label>
+              <input type="date" id="reporteFechaFin">
+            </div>
+            <button class="btn btn-primary" id="btnGenerarReporteModal"><i class="fa-solid fa-search"></i> Generar</button>
+          </div>
+
+          <div id="reporteResultado" style="display: none;">
+            <div class="reporte-actions">
+              <button class="btn btn-secondary" id="btnImprimirReporte"><i class="fa-solid fa-print"></i> Imprimir</button>
+            </div>
+
+            <!-- Estadísticas -->
+            <div id="reporteEstadisticas" class="stats-container"></div>
+
+            <!-- Tabla de registros -->
+            <div class="table-wrapper">
+              <table class="table-registro">
+                <thead>
+                  <tr>
+                    <th>Fecha</th>
+                    <th>Óptica</th>
+                    <th>Tipo de Cristal</th>
+                    <th>Esfera</th>
+                    <th>Cilindro</th>
+                    <th>Valor</th>
+                  </tr>
+                </thead>
+                <tbody id="tablaReporte">
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
