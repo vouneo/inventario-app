@@ -20,8 +20,10 @@
         <!-- Selector de fecha -->
         <div class="control-group">
           <label>Fecha:</label>
-          <input type="date" id="fechaActual" class="date-input">
-          <button class="btn btn-icon" id="btnHoy" title="Hoy"><i class="fa-solid fa-calendar"></i></button>
+          <div class="date-input-wrapper">
+            <input type="date" id="fechaActual" class="date-input">
+          </div>
+          <button class="btn btn-icon" id="btnHoy" title="Hoy"><i class="fa-solid fa-calendar-day"></i></button>
         </div>
 
         <!-- Botones de configuración -->
@@ -69,7 +71,9 @@
           <div class="form-grid">
             <div class="form-group">
               <label>Fecha</label>
-              <input type="date" id="registroFecha" required readonly>
+              <div class="date-input-wrapper">
+                <input type="date" id="registroFecha" required readonly>
+              </div>
             </div>
 
             <div class="form-group">
@@ -167,11 +171,15 @@
           <div class="reporte-filters">
             <div class="form-group">
               <label>Fecha Inicio</label>
-              <input type="date" id="reporteFechaInicio">
+              <div class="date-input-wrapper">
+                <input type="date" id="reporteFechaInicio">
+              </div>
             </div>
             <div class="form-group">
               <label>Fecha Fin</label>
-              <input type="date" id="reporteFechaFin">
+              <div class="date-input-wrapper">
+                <input type="date" id="reporteFechaFin">
+              </div>
             </div>
             <button class="btn btn-primary" id="btnGenerarReporteModal"><i class="fa-solid fa-search"></i> Generar</button>
           </div>

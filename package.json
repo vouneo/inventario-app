@@ -1,18 +1,40 @@
 {
   "name": "inventario-optica",
   "version": "1.0.0",
-  "description": "Sistema de registro de cristales para taller óptico",
+  "description": "Sistema de registro de cristales para talleres ópticos",
   "main": "main.js",
+  "author": {
+    "name": "Tu Nombre Completo",
+    "email": "tu@email.com",
+    "url": "https://tudominio.cl"
+  },
+  "license": "SEE LICENSE IN LICENSE.md",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vouneo/inventario-app.git"
+  },
+  "bugs": {
+    "url": "https://github.com/vouneo/inventario-app/issues",
+    "email": "tu@email.com"
+  },
+  "homepage": "https://github.com/vouneo/inventario-app#readme",
+  "keywords": [
+    "inventario",
+    "optica",
+    "cristales",
+    "electron",
+    "sqlite",
+    "desktop-app",
+    "chile"
+  ],
   "scripts": {
     "start": "electron .",
     "build": "electron-builder",
     "build:win": "electron-builder --win --x64",
+    "build:linux": "electron-builder --linux",
     "build:all": "electron-builder -mwl",
     "postinstall": "electron-builder install-app-deps"
   },
-  "keywords": ["inventario", "optica", "cristales"],
-  "author": "Tu Nombre",
-  "license": "MIT",
   "devDependencies": {
     "electron": "^27.0.0",
     "electron-builder": "^24.6.4"
@@ -21,8 +43,9 @@
     "better-sqlite3": "^9.0.0"
   },
   "build": {
-    "appId": "com.optica.inventario",
+    "appId": "cl.tudominio.inventario-optica",
     "productName": "Inventario Óptica",
+    "copyright": "Copyright © 2024 Tu Nombre",
     "directories": {
       "output": "dist",
       "buildResources": "build"
@@ -43,18 +66,31 @@
           "arch": ["x64"]
         }
       ],
-      "icon": "build/icon.ico"
+      "icon": "build/icon.ico",
+      "publisherName": "Tu Nombre o Empresa",
+      "fileAssociations": [
+        {
+          "ext": "db",
+          "name": "Inventario Database",
+          "description": "Base de datos del inventario"
+        }
+      ]
     },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Inventario Óptica"
+      "shortcutName": "Inventario Óptica",
+      "license": "LICENSE.md",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico"
     },
     "linux": {
       "target": ["AppImage"],
-      "category": "Office"
+      "category": "Office",
+      "icon": "build/icon.png"
     }
   }
 }
